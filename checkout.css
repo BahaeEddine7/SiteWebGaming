@@ -1,0 +1,737 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #1a0000, #400000, #000000);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Particles effect */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background-color: rgba(255, 0, 0, 0.5);
+    border-radius: 50%;
+    animation: float 15s infinite linear;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+    }
+}
+
+.checkout-container {
+    display: flex;
+    width: 1100px;
+    height: 700px;
+    background: rgba(20, 20, 20, 0.85);
+    border-radius: 15px;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.3);
+    overflow: hidden;
+    border-top-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+    position: relative;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+    transform: translateZ(0);
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.checkout-container:hover {
+    box-shadow: 0 0 70px rgba(255, 0, 0, 0.5);
+}
+
+.checkout-sidebar {
+    flex: 0 0 350px;
+    background: linear-gradient(135deg, #ff0000, #8b0000);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+    color: white;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    overflow: hidden;
+}
+
+.checkout-sidebar::before {
+    content: "GamingUniverse";
+    font-size: 4rem;
+    color: rgba(255, 255, 255, 0.1);
+    font-weight: bold;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    transition: all 1s ease;
+}
+
+.checkout-sidebar::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,0,0,0) 70%);
+    transform: rotate(0deg);
+    transition: transform 20s linear;
+}
+
+.checkout-sidebar:hover::after {
+    transform: rotate(360deg);
+}
+
+.checkout-container:hover .checkout-sidebar::before {
+    letter-spacing: 15px;
+}
+
+.checkout-sidebar h1 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    line-height: 1.3;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    transition: all 0.5s ease;
+}
+
+.checkout-sidebar p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 2;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    transition: all 0.5s ease;
+}
+
+.checkout-sidebar .back-btn {
+    background: white;
+    color: #ff0000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.checkout-sidebar .back-btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+}
+
+.checkout-content {
+    flex: 1;
+    background: rgba(30, 30, 30, 0.9);
+    padding: 40px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.checkout-content h2 {
+    color: #ff0000;
+    margin-bottom: 25px;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.checkout-content h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #ff0000, transparent);
+    margin: 10px 0 0;
+    transition: width 0.5s ease;
+}
+
+.checkout-content:hover h2::after {
+    width: 100px;
+}
+
+/* Steps navigation */
+.checkout-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.step-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(80, 80, 80, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.step.active .step-number {
+    background-color: #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+.step-text {
+    color: #aaa;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.step.active .step-text {
+    color: #fff;
+}
+
+.step-line {
+    flex-grow: 1;
+    height: 2px;
+    background: linear-gradient(to right, rgba(80, 80, 80, 0.6), rgba(80, 80, 80, 0.6));
+    margin: 0 15px;
+    position: relative;
+    top: -14px;
+}
+
+/* Form sections */
+.form-section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.form-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.form-section h3 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(80, 80, 80, 0.6);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #ddd;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(40, 40, 40, 0.8);
+    border: 2px solid rgba(80, 80, 80, 0.6);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+}
+
+.card-input-wrapper {
+    position: relative;
+}
+
+.card-icons {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.card-icons i {
+    font-size: 1.5rem;
+    color: #888;
+}
+
+/* Payment methods */
+.payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.payment-method {
+    flex: 1;
+    min-width: 120px;
+}
+
+.payment-method input[type="radio"] {
+    display: none;
+}
+
+.payment-method label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(40, 40, 40, 0.6);
+    border: 2px solid rgba(80, 80, 80, 0.6);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    height: 100px;
+}
+
+.payment-method label i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #aaa;
+    transition: all 0.3s ease;
+}
+
+.payment-method:hover label {
+    border-color: rgba(255, 0, 0, 0.6);
+}
+
+.payment-method.active label {
+    background: rgba(80, 0, 0, 0.3);
+    border-color: #ff0000;
+}
+
+.payment-method.active label i {
+    color: #ff0000;
+}
+
+/* Order summary */
+.order-summary {
+    background: rgba(40, 40, 40, 0.6);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.order-summary h4 {
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(80, 80, 80, 0.6);
+}
+
+.summary-items {
+    margin-bottom: 20px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(80, 80, 80, 0.3);
+}
+
+.item-info {
+    display: flex;
+    align-items: center;
+}
+
+.item-name {
+    color: #ddd;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.item-qty {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.item-price {
+    color: #fff;
+    font-weight: 500;
+}
+
+.summary-totals {
+    margin-top: 20px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #ddd;
+    font-size: 1rem;
+}
+
+.grand-total {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #fff;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(80, 80, 80, 0.6);
+}
+
+/* Terms and conditions */
+.terms-conditions {
+    margin-bottom: 25px;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.terms-conditions a {
+    color: #ff0000;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.terms-conditions a:hover {
+    text-decoration: underline;
+    color: #ff3333;
+}
+
+/* Form actions */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.back-btn,
+.next-btn,
+.complete-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.back-btn {
+    background: rgba(60, 60, 60, 0.8);
+    color: #fff;
+}
+
+.back-btn:hover {
+    background: rgba(80, 80, 80, 0.8);
+}
+
+.next-btn {
+    background: linear-gradient(to right, #ff0000, #8b0000);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(139, 0, 0, 0.3);
+}
+
+.next-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(139, 0, 0, 0.4);
+}
+
+.complete-btn {
+    background: linear-gradient(to right, #ff0000, #8b0000);
+    color: #fff;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 6px 12px rgba(139, 0, 0, 0.3);
+}
+
+.complete-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, #8b0000, #ff0000);
+    transition: all 0.5s ease;
+    z-index: -1;
+}
+
+.complete-btn:hover::before {
+    left: 0;
+}
+
+.complete-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(139, 0, 0, 0.4);
+}
+
+/* Responsive design */
+@media (max-width: 1100px) {
+    .checkout-container {
+        width: 90%;
+        height: auto;
+        max-height: 90vh;
+        flex-direction: column;
+    }
+    
+    .checkout-sidebar {
+        flex: 0 0 auto;
+        padding: 30px;
+    }
+    
+    .checkout-content {
+        padding: 30px;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-group.full-width {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .checkout-steps {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .step-line {
+        width: 2px;
+        height: 20px;
+        margin: 0;
+    }
+    
+    .payment-methods {
+        flex-direction: column;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .back-btn, .next-btn, .complete-btn {
+        width: 100%;
+    }
+}
+/* Styles pour les notifications */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    min-width: 300px;
+    max-width: 400px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-20px) translateX(10px);
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-left: 5px solid #3498db;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Animation d'entrée */
+.notification.active {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+}
+
+/* Types de notifications */
+.notification.info {
+    background-color: #f0f9ff;
+    border-left-color: #3498db;
+}
+
+.notification.success {
+    background-color: #edfdf5;
+    border-left-color: #2ecc71;
+}
+
+.notification.warning {
+    background-color: #fffbea;
+    border-left-color: #f39c12;
+}
+
+.notification.error {
+    background-color: #fef2f2;
+    border-left-color: #e74c3c;
+}
+
+/* Icônes pour chaque type de notification */
+.notification::before {
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    margin-right: 12px;
+    font-size: 18px;
+}
+
+.notification.info::before {
+    content: '\f05a';
+    color: #3498db;
+}
+
+.notification.success::before {
+    content: '\f058';
+    color: #2ecc71;
+}
+
+.notification.warning::before {
+    content: '\f071';
+    color: #f39c12;
+}
+
+.notification.error::before {
+    content: '\f057';
+    color: #e74c3c;
+}
+
+/* Animation de progression */
+.notification::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.notification.active::after {
+    width: 0;
+    transition: width 3s linear;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Bouton pour fermer la notification */
+.notification .close-notification {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.notification .close-notification:hover {
+    opacity: 1;
+}
+
+/* Animation pour plusieurs notifications */
+.notification:nth-child(2) {
+    top: 90px;
+}
+
+.notification:nth-child(3) {
+    top: 160px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .notification {
+        min-width: auto;
+        max-width: calc(100% - 40px);
+        width: calc(100% - 40px);
+    }
+}
